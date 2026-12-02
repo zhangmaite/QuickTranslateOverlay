@@ -11,19 +11,15 @@
 - 单独的英文单词会给出释义和音标
 - 尽量结合所选文本附近的上下文翻译
 - 后台运行，并支持开机自启
-- 使用 DeepSeek V4 Flash
+- 使用 DeepSeek V4.1 Flash（API 模型 ID 为 `deepseek-flash`）
 
 ## 下载
 
-请前往 [Releases](https://github.com/zhangmaite/QuickTranslateOverlay/releases) 下载最新的 ZIP 安装包。
+请前往 [Releases](https://github.com/zhangmaite/QuickTranslateOverlay/releases/latest) 下载最新的 ZIP 安装包。
 
-当前版本：`v2026.09.02`
+当前版本：`v2026.12.02`
 
-ZIP SHA-256：
-
-```text
-79ECC531C1C4FB59D59E551981BE1809A32B50A9B258D51093CC53F7965CBD62
-```
+每个版本的 Release 都附有 `SHA256SUMS.txt`，可用来核对下载的 ZIP。解压后的 `文件校验值.txt` 用于核对 EXE。
 
 ## 安装
 
@@ -59,7 +55,7 @@ API Key 保存为当前 Windows 用户的环境变量 `DEEPSEEK_API_KEY`。分�
 
 ## 系统要求
 
-- Windows 10/11 x64
+- Windows 10/11 x64，需有 D: 盘
 - 可访问 DeepSeek API 的网络
 - 有可用余额的 DeepSeek API Key
 

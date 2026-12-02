@@ -1,0 +1,12 @@
+**/bin/
+**/obj/
+/app/
+/config/
+/backups/
+/staging/
+/artifacts/
+*.user
+*.suo
+*.log
+.env
+.env.*
