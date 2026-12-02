@@ -97,7 +97,13 @@ if ($existing.Count -eq 0) {
     if ($LASTEXITCODE -ne 0) { throw 'Draft asset upload failed' }
 }
 
-$remoteJson = gh api "repos/$repo/releases/tags/$tag"
+# Draft releases are queried by ID because their git tags are not created yet.
+$remoteJson = gh api "repos/$repo/releases?per_page=100"
+if ($LASTEXITCODE -ne 0) { throw 'Could not inspect the draft release' }
+$matchingReleases = @($remoteJson | ConvertFrom-Json | Where-Object tag_name -eq $tag)
+if ($matchingReleases.Count -ne 1) { throw 'Expected one release for the requested tag' }
+$releaseId = $matchingReleases[0].id
+$remoteJson = gh api "repos/$repo/releases/$releaseId"
 if ($LASTEXITCODE -ne 0) { throw 'Could not verify release assets' }
 $remote = $remoteJson | ConvertFrom-Json
 $asset = @($remote.assets | Where-Object name -eq $zipName)
@@ -111,7 +117,7 @@ if ($sumsAsset.Count -ne 1 -or $sumsAsset[0].digest -ne "sha256:$sumsHash") {
     throw 'GitHub checksum file verification failed'
 }
 if ($remote.draft) {
-    gh release edit $tag --repo $repo --draft=false --latest
+    gh api --method PATCH "repos/$repo/releases/$releaseId" -F draft=false -f make_latest=true -f target_commitish=$env:GITHUB_SHA -F "body=@$notesPath" --silent
     if ($LASTEXITCODE -ne 0) { throw 'Release publication failed' }
 }
 Write-Output "Published https://github.com/$repo/releases/tag/$tag"
