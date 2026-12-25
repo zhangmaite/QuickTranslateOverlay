@@ -1,0 +1,13 @@
+QuickTranslateOverlay · macOS 13 或更高版本 · Apple 芯片和 Intel 通用
+
+1. 解压后先把 QuickTranslateOverlay.app 拖到“应用程序”，再双击启动。应用常驻屏幕顶部菜单栏，图标是一个带文字的气泡。
+2. 此版本仅做本地临时签名，未经过 Apple 开发者身份签名或公证。请从项目的 GitHub Releases 下载并核对 SHA256SUMS.txt。若系统提示无法验证开发者，仅在确认来源可信后，前往“系统设置 → 隐私与安全性”查看“仍要打开”。不需要关闭系统安全保护。详见 https://support.apple.com/zh-cn/guide/mac-help/mh40616/mac
+3. 登录 https://platform.deepseek.com/ ，充值后创建自己的 API Key，粘贴到设置中并点“保存”。密钥存入本机钥匙串。API 费用由自己的 DeepSeek 账户承担。
+4. 点“打开辅助功能设置”，为 QuickTranslateOverlay 开启辅助功能权限。若未列出，用加号添加“应用程序”里的 App。必要时退出后重开。按需勾选“登录 Mac 时启动”。
+5. 在其他应用选中文字，按下并松开 Control + Option + Q（⌃⌥Q）。译文显示在鼠标所在屏幕右上角。点击复制图标复制译文，点击窗口外关闭。再次按快捷键会取消上次翻译。
+6. 中文译成英文，其他语言译成简体中文，英文单词附音标。使用 DeepSeek V4.1 Flash。选区和可用的附近上下文会发给 DeepSeek。可在设置里关闭上下文。不要翻译敏感信息。
+7. 无法直接读到选区时会尝试模拟 Command + C，这会更新剪贴板。若仍然读不到，请手动复制并点击菜单栏的“翻译剪贴板”。此菜单功能也可在不授予辅助功能权限时使用。
+8. 若快捷键冲突，检查其他应用的快捷键设置后重启本程序。升级后系统可能要求重新授权辅助功能或钥匙串。
+9. 卸载前在设置中点“移除”删除密钥，取消登录启动，退出并移除应用，最后在系统设置撤销辅助功能权限。
+
+项目主页 https://github.com/zhangmaite/QuickTranslateOverlay
