@@ -13,17 +13,13 @@
 - 尽量结合附近上下文确定词义。翻译时可重新选词并按快捷键，取消上次请求。
 - 使用 DeepSeek V4.1 Flash（`deepseek-flash`）。需要网络和自己的 API Key。
 
-## 使用费用
-
-QuickTranslateOverlay 免费使用，DeepSeek 按实际翻译用量收费。
-
-日常查单词、翻译短句，**每天用 20 次，一个月约 1 元，每天用 50 次，一个月约 2 元。**
-
-以上按每月 30 天估算。经常翻译长段落或附带较多上下文时，费用会更高。具体计费标准见 [DeepSeek 官方价格](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)。
-
 ## 准备密钥
 
-登录 [DeepSeek 开放平台](https://platform.deepseek.com/)，充值并在 [API Keys](https://platform.deepseek.com/api_keys) 创建密钥。使用费用从自己的 DeepSeek 账户扣除。请勿向他人发送密钥或把它放在截图里。
+QuickTranslateOverlay 本身免费，翻译时会用到你自己的 DeepSeek API Key。
+
+我自己每月大约发起 50～100 次翻译请求，按这个用量算，**DeepSeek 一个月大概只扣一毛钱**。如果经常翻译长段落，花费会多一些。
+
+登录 [DeepSeek 开放平台](https://platform.deepseek.com/)，充值后在 [API Keys](https://platform.deepseek.com/api_keys) 页面创建密钥。请勿向他人发送密钥或把它放在截图里。
 
 ## macOS 安装
 
