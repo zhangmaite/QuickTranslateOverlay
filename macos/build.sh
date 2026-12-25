@@ -17,7 +17,7 @@ for arch in arm64 x86_64; do
         App.swift Settings.swift Selection.swift Translator.swift -o "$out/$arch"
 done
 lipo -create "$out/arm64" "$out/x86_64" -output "$exe"
-lipo -verify_arch arm64 x86_64 "$exe"
+lipo "$exe" -verify_arch arm64 x86_64
 file "$exe"
 codesign --force --sign - --timestamp=none "$app"
 codesign --verify --deep --strict --verbose=2 "$app"
