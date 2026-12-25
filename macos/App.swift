@@ -59,10 +59,10 @@ struct Card: View {
         // so Command-V works in the first-run secure field.
         let main = NSMenu()
         let appMenu = NSMenu()
-        main.addItem(NSMenuItem()).submenu = appMenu
+        main.addItem(withTitle: "", action: nil, keyEquivalent: "").submenu = appMenu
         appMenu.addItem(withTitle: "退出", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         let edit = NSMenu(title: "编辑")
-        main.addItem(NSMenuItem()).submenu = edit
+        main.addItem(withTitle: "", action: nil, keyEquivalent: "").submenu = edit
         edit.addItem(withTitle: "剪切", action: #selector(NSText.cut(_:)), keyEquivalent: "x")
         edit.addItem(withTitle: "拷贝", action: #selector(NSText.copy(_:)), keyEquivalent: "c")
         edit.addItem(withTitle: "粘贴", action: #selector(NSText.paste(_:)), keyEquivalent: "v")
