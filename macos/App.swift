@@ -55,6 +55,19 @@ struct Card: View {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         UserDefaults.standard.register(defaults: ["context": true])
+        // An accessory app has no automatic Edit menu. Supply standard shortcuts
+        // so Command-V works in the first-run secure field.
+        let main = NSMenu()
+        let appMenu = NSMenu()
+        main.addItem(NSMenuItem()).submenu = appMenu
+        appMenu.addItem(withTitle: "退出", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        let edit = NSMenu(title: "编辑")
+        main.addItem(NSMenuItem()).submenu = edit
+        edit.addItem(withTitle: "剪切", action: #selector(NSText.cut(_:)), keyEquivalent: "x")
+        edit.addItem(withTitle: "拷贝", action: #selector(NSText.copy(_:)), keyEquivalent: "c")
+        edit.addItem(withTitle: "粘贴", action: #selector(NSText.paste(_:)), keyEquivalent: "v")
+        edit.addItem(withTitle: "全选", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
+        NSApp.mainMenu = main
         status = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         status.button?.image = NSImage(systemSymbolName: "character.bubble.fill", accessibilityDescription: "划词翻译")
         status.button?.toolTip = "QuickTranslateOverlay  ⌃⌥Q"
@@ -73,11 +86,13 @@ struct Card: View {
         self.shortcut = shortcut
         hotkeyOK = shortcut.register()
         if CommandLine.arguments.contains("--smoke-test") {
+            let form = NSHostingView(rootView: SettingsView(hotkeyOK: hotkeyOK))
+            guard form.fittingSize.width >= 450, form.fittingSize.height > 170 else { exit(1) }
             show("花蜜", busy: false)
             guard panel.isVisible, status.button != nil, hotkeyOK else { exit(1) }
             dismiss()
             guard !panel.isVisible else { exit(1) }
-            print("Menu, global shortcut and panel smoke test passed")
+            print("Settings, menu, global shortcut and panel smoke test passed")
             NSApp.terminate(nil)
             return
         }

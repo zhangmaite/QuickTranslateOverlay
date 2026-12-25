@@ -22,3 +22,21 @@ jobs:
           persist-credentials: false
       - name: Test and verify Universal app
         run: bash macos/build.sh --smoke-test
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: macos-15
+    timeout-minutes: 12
+    concurrency: quicktranslate-release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Build and launch the packaged app
+        run: bash macos/build.sh --smoke-test
+      - name: Verify checksums and publish both platforms
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash macos/publish.sh
