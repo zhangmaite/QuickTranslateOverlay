@@ -13,6 +13,20 @@
 - 尽量结合附近上下文确定词义。翻译时可重新选词并按快捷键，取消上次请求。
 - 使用 DeepSeek V4.1 Flash（`deepseek-flash`）。需要网络和自己的 API Key。
 
+## 划词翻译要花多少钱？
+
+**按这次实际用量估算，1 元大约能发起 800 次 API 请求。** 如果每天查几十次，按每次翻译发起一次请求算，一个月大约只花一两元。
+
+| 每天请求次数 | 每月费用估算（按 30 天） |
+| ---: | ---: |
+| 20 次 | 约 0.75 元 |
+| 50 次 | 约 1.88 元 |
+| 100 次 | 约 3.75 元 |
+
+估算依据为一笔 DeepSeek 账单，56 次请求共使用 44,112 个 Token，花费 0.07 元，折合每 100 次约 0.13 元。
+
+DeepSeek 按输入和输出的 Token 计费。选区越长、附带的上下文越多，费用通常越高。遇到自动重试时，一次翻译可能产生两次请求。实际费用还会随使用时段变化，详见 [DeepSeek 官方价格](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)。
+
 ## 准备密钥
 
 登录 [DeepSeek 开放平台](https://platform.deepseek.com/)，充值并在 [API Keys](https://platform.deepseek.com/api_keys) 创建密钥。使用费用从自己的 DeepSeek 账户扣除。请勿向他人发送密钥或把它放在截图里。
